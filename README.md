@@ -18,7 +18,7 @@ LLM-инструменты — в SupportFlow и DocMind. C++/Win32 — допо
 Сервис на Go создаёт короткие ссылки, перенаправляет по ним и хранит счётчики переходов в PostgreSQL.
 Redis кеширует исходные URL. При сбое кеша сервис читает их из PostgreSQL.
 Есть интеграционные проверки с PostgreSQL/Redis, CI и готовые сборки.
-[API](https://github.com/eclipse-vlr/linkforge/blob/master/docs/api.md) · [CI](https://github.com/eclipse-vlr/linkforge/actions/workflows/go.yml) · [Релиз](https://github.com/eclipse-vlr/linkforge/releases/latest)
+[API](https://github.com/eclipse-vlr/linkforge#пример) · [CI](https://github.com/eclipse-vlr/linkforge/actions/workflows/go.yml) · [Релиз](https://github.com/eclipse-vlr/linkforge/releases/latest)
 
 ### [PC Club Admin](https://github.com/eclipse-vlr/pc-club-admin)
 
@@ -33,7 +33,7 @@ Redis кеширует исходные URL. При сбое кеша серви
 Приложение для поддержки: категория обращения, подбор статьи и черновик ответа с проверкой оператором.
 Очередь хранится в PostgreSQL; есть повторы и защита от перезаписи из старой вкладки.
 Запуск по умолчанию — деморежим без платного API; интерфейс и результаты небольшой синтетической проверки модели доступны в репозитории.
-[Запуск и превью](https://github.com/eclipse-vlr/SupportFlow#запуск) · [Оценка модели и ограничения](https://github.com/eclipse-vlr/SupportFlow/blob/master/docs/evaluation.md) · [CI](https://github.com/eclipse-vlr/SupportFlow/actions/workflows/ci.yml)
+[Запуск и превью](https://github.com/eclipse-vlr/SupportFlow#запуск) · [Проверки и ограничения](https://github.com/eclipse-vlr/SupportFlow#проверки) · [CI](https://github.com/eclipse-vlr/SupportFlow/actions/workflows/ci.yml)
 
 ## Дополнительные проекты
 
