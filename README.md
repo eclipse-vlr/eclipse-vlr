@@ -1,47 +1,32 @@
 # Станислав · Junior Go Backend Developer
 
-Разрабатываю учебные backend-сервисы на Go: HTTP API, хранение данных в PostgreSQL, фоновые задачи и проверки поведения при сбоях. Ищу удалённую или гибридную работу; мой часовой пояс — UTC+3.
+Разрабатываю сервисы на Go с PostgreSQL и Redis. В проектах разбираюсь, как восстанавливать фоновые задачи после сбоя и сохранять данные при одновременных правках.
 
-**Telegram:** [@eclipsevlr](https://t.me/eclipsevlr)
-
-## С чем работаю
-
-Go, HTTP/REST, PostgreSQL, SQL, Docker и GitHub Actions — в проектах ниже.
-Тестирование: модульные и интеграционные тесты, `go test -race`.
-Redis и pgx использую в LinkForge; React/TypeScript — в PC Club Admin,
-LLM-инструменты — в SupportFlow и DocMind. C++/Win32 — дополнительное направление в TriggerLab.
+Ищу удалённую или гибридную работу · UTC+3 · [Telegram @eclipsevlr](https://t.me/eclipsevlr)
 
 ## Основные проекты
 
+### [DocMind](https://github.com/eclipse-vlr/docmind) · [Открыть демо](https://eclipse-vlr.github.io/docmind/)
+
+Сервис отвечает на вопросы по PDF, DOCX, Markdown и TXT. В полной версии есть OCR для сканов PDF и раздельные библиотеки пользователей. Сервер ищет фрагменты через pgvector и проверяет, что модель ссылается только на найденные фрагменты.
+
+В демо нажмите «Найти ответ», затем «Открыть в документе». Поиск по словам работает на двух примерах прямо в браузере, без вызова модели.
+
 ### [LinkForge](https://github.com/eclipse-vlr/linkforge)
 
-Сервис на Go создаёт короткие ссылки, перенаправляет по ним и хранит счётчики переходов в PostgreSQL.
-Redis кеширует исходные URL. При сбое кеша сервис читает их из PostgreSQL.
-Есть интеграционные проверки с PostgreSQL/Redis, CI и готовые сборки.
-[API](https://github.com/eclipse-vlr/linkforge#пример) · [CI](https://github.com/eclipse-vlr/linkforge/actions/workflows/go.yml) · [Релиз](https://github.com/eclipse-vlr/linkforge/releases/latest)
+Сервис сокращает ссылки и считает переходы. Для чтения из Redis задан отдельный тайм-аут. Если кеш не ответил вовремя, сервис запрашивает адрес в PostgreSQL.
 
-### [PC Club Admin](https://github.com/eclipse-vlr/pc-club-admin)
-
-Передача смен между сотрудниками компьютерного клуба: роли, чек-листы, замечания, тестовая сверка кассы и журнал действий.
-Приём проверяет версию передачи, пересчёт и личный PIN; ответственность меняется в транзакции PostgreSQL.
-Есть локальная демонстрация на вымышленных данных; реальный денежный учёт требует проверки правил и пилота.
-Систему проверили администратор (приём смены) и управляющий (наблюдение из личного кабинета).
-[Видео · 1:27](https://github.com/eclipse-vlr/pc-club-admin/blob/main/assets/demo/walkthrough.webm) · [Сценарий и скриншоты](https://github.com/eclipse-vlr/pc-club-admin/blob/main/docs/demo.md) · [CI](https://github.com/eclipse-vlr/pc-club-admin/actions/workflows/ci.yml)
+[Пример запроса](https://github.com/eclipse-vlr/linkforge#пример) · [Тесты кеша](https://github.com/eclipse-vlr/linkforge/blob/master/internal/httpapi/cached_repository_test.go#L46) · [Готовые сборки](https://github.com/eclipse-vlr/linkforge/releases/latest)
 
 ### [SupportFlow](https://github.com/eclipse-vlr/SupportFlow)
 
-Приложение для поддержки: категория обращения, подбор статьи и черновик ответа с проверкой оператором.
-Очередь хранится в PostgreSQL; есть повторы и защита от перезаписи из старой вкладки.
-Запуск по умолчанию — деморежим без платного API; интерфейс и результаты небольшой синтетической проверки модели доступны в репозитории.
-[Запуск и превью](https://github.com/eclipse-vlr/SupportFlow#запуск) · [Проверки и ограничения](https://github.com/eclipse-vlr/SupportFlow#проверки) · [CI](https://github.com/eclipse-vlr/SupportFlow/actions/workflows/ci.yml)
+Приложение подбирает статьи базы знаний и готовит черновик ответа для оператора поддержки. При сохранении сервер сверяет версию черновика, чтобы старая вкладка не затёрла свежие правки.
 
-## Дополнительные проекты
+[Интерфейс и локальное демо](https://github.com/eclipse-vlr/SupportFlow#supportflow) · [Тест одновременных правок](https://github.com/eclipse-vlr/SupportFlow/blob/master/internal/store/history_test.go#L98)
 
-- [TaskFlow](https://github.com/eclipse-vlr/taskflow) — учебная очередь на Go/PostgreSQL: lease, токен попытки, повторы и восстановление небольшими партиями. Обработчик `sleep`; выполнение может повторяться, отмена доступна только до начала работы.
-- [DocMind](https://github.com/eclipse-vlr/docmind) — вопросы по TXT, Markdown и PDF, pgvector и проверка источников. Есть локальный режим без внешней модели; авторизации и OCR нет.
-- [TriggerLab](https://github.com/eclipse-vlr/TriggerLab) — C++20/Win32: распознавание цвета для тренировок, захват свежих кадров и управление вводом. [Готовая Windows-сборка](https://github.com/eclipse-vlr/TriggerLab/releases/tag/v0.4.5).
-- [Алгоритмы на Go](https://github.com/eclipse-vlr/leetcode-go) — дополнительная учебная практика.
+## Ещё проекты
 
-## Что изучаю сейчас
+- [TaskFlow](https://github.com/eclipse-vlr/taskflow) — учебная очередь на Go и PostgreSQL. После сбоя задача может выполниться повторно, а записать результат может только текущий исполнитель.
+- [TriggerLab](https://github.com/eclipse-vlr/TriggerLab) — приложение на C++20 и Win32 для тренировок в Kovaak’s и Aimlabs. Выполняет клик при наведении на выбранный цвет.
 
-Конкурентность в Go и SQL; закрепляю их в очередях задач и интеграционных тестах.
+**Стек и проверки** · HTTP/REST, SQL, pgx, Docker, GitHub Actions, интеграционные тесты и `go test -race`.
